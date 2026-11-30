@@ -1,0 +1,6 @@
+{
+  "name": "EXORA — The Browser Beyond Browsing",
+  "description": "Chromium-based Windows desktop web browser and intelligent workspace with local SQLite persistence, encrypted password vault, privacy controls, and EXORA AI.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

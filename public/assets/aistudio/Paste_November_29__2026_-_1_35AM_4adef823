@@ -1,0 +1,1790 @@
+# EXORA
+## Complete Product Requirements Document (PRD), Technical Architecture & Google AI Studio Build Mode Implementation Plan
+
+**Product:** EXORA  
+**Tagline:** The Browser Beyond Browsing.  
+**Product category:** Chromium-based Windows desktop web browser  
+**Target platform:** Windows 10/11 (x64)  
+**Product type:** Desktop application  
+**Primary engine:** Chromium through Electron  
+**Frontend:** React + TypeScript  
+**Desktop runtime:** Electron  
+**Local database:** SQLite  
+**AI system:** Cloud AI provider integration with secure backend  
+**Distribution:** Windows `.exe` installer and portable package  
+**Document version:** 1.0
+
+---
+
+# PART 1 — PRODUCT VISION
+
+## 1.1 What is EXORA?
+
+EXORA is an advanced, customizable Windows browser designed to combine fast browsing, intelligent assistance, privacy protection, productivity, research, workspace management and personalization in one application.
+
+EXORA must deliver the essential functionality users expect from established browsers while introducing original tools that make browsing more productive.
+
+It must not be a static UI prototype, website mockup, or Chrome-themed dashboard. It must be a functional desktop browser.
+
+## 1.2 Core objectives
+
+1. Provide a complete Chromium-based browsing experience.
+2. Deliver a sophisticated and customizable interface.
+3. Provide a built-in AI browsing assistant.
+4. Manage tabs, windows, sessions and workspaces.
+5. Protect browsing data and user privacy.
+6. Provide professional download and bookmark management.
+7. Support extensions where technically compatible.
+8. Deliver strong performance and memory management.
+9. Provide a complete settings and customization system.
+10. Support reliable installation, updates and recovery.
+
+## 1.3 Product principles
+
+- Functionality before decorative animations.
+- Premium design without unnecessary clutter.
+- Privacy by default.
+- No fake or simulated functionality.
+- No unnecessary account requirement.
+- Local-first storage for personal browser data.
+- Explicit permission for sensitive operations.
+- Clear feedback for every user action.
+- All major functions must have working implementations.
+
+---
+
+# PART 2 — COMPLETE APPLICATION STRUCTURE
+
+EXORA will have the following application areas.
+
+| Main area | Subsections |
+|---|---|
+| Browser | Tabs, address bar, navigation, menus |
+| Home | Search, shortcuts, widgets, recent sites |
+| AI Center | Assistant, summaries, research, chat |
+| Workspaces | Personal, Study, Work, Custom |
+| Bookmarks | Favorites, folders, collections |
+| History | Timeline, search, filters |
+| Downloads | Active, completed, failed |
+| Password Vault | Passwords, secure notes |
+| Extensions | Installed, discover, permissions |
+| Privacy Center | Trackers, cookies, security |
+| Performance | RAM, CPU, sleeping tabs |
+| Collections | Research collections, saved pages |
+| Notes | Web annotations, personal notes |
+| Settings | All configuration categories |
+| Update Center | Version, updates, release notes |
+| About EXORA | Product information, credits |
+
+# PART 3 — COMPLETE PAGE-BY-PAGE SPECIFICATION
+
+## 3.1 Startup and Welcome Experience
+
+Create an elegant first-launch experience.
+
+Screens:
+
+1. EXORA splash screen.
+2. Animated logo reveal.
+3. Welcome to EXORA.
+4. Theme selection.
+5. Search engine selection.
+6. Import bookmarks and history.
+7. Privacy preferences.
+8. Optional AI configuration.
+9. Default browser selection guidance.
+10. Finish setup.
+
+Requirements:
+- Smooth animations.
+- Progress indicator.
+- Back and continue controls.
+- Skip optional steps.
+- Remember completed setup.
+- Never show the onboarding repeatedly without user action.
+
+## 3.2 Home / New Tab Page
+
+The home page is the main landing experience.
+
+Components:
+
+- EXORA logo and branding.
+- Search and address field.
+- Search engine selector.
+- Quick-access website shortcuts.
+- Recently visited websites.
+- Continue browsing section.
+- Recently closed tabs.
+- Favorite websites.
+- Workspace switcher.
+- Optional weather, clock and calendar widgets.
+- Daily productivity panel.
+- Custom backgrounds.
+- Customizable layout.
+
+User controls:
+- Add shortcut.
+- Remove shortcut.
+- Rearrange shortcuts.
+- Create folders.
+- Hide widgets.
+- Change background.
+- Change card layout.
+- Reset homepage.
+
+All widgets must be optional and configurable.
+
+## 3.3 Main Browser Window
+
+This is the primary browsing interface.
+
+### Top toolbar
+
+- Back.
+- Forward.
+- Reload.
+- Stop loading.
+- Home.
+- Address/search bar.
+- Security indicator.
+- Bookmark button.
+- Downloads button.
+- Extensions button.
+- AI assistant button.
+- Profile/workspace button.
+- Main menu.
+
+### Address bar functionality
+
+- URL navigation.
+- Search query recognition.
+- Autocomplete.
+- Search suggestions.
+- Browsing history suggestions.
+- Bookmark suggestions.
+- Copy/paste.
+- Paste and go.
+- Search selected text.
+- URL validation.
+- Secure connection indicator.
+- Search engine switching.
+- Clear address field.
+
+### Tab system
+
+- Create new tab.
+- Close tab.
+- Duplicate tab.
+- Pin tab.
+- Mute tab.
+- Reload tab.
+- Restore closed tab.
+- Drag-and-drop tab arrangement.
+- Tab groups.
+- Group colors.
+- Group naming.
+- Tab search.
+- Vertical tabs.
+- Tab previews.
+- Tab overflow menu.
+- Save tab sessions.
+- Restore previous sessions.
+- Automatic tab sleeping.
+
+Pinned tabs must remain separate from ordinary tabs.
+
+### Context menus
+
+Provide functional context menus for:
+
+- Tabs.
+- Links.
+- Images.
+- Selected text.
+- Webpage background.
+- Address bar.
+- Bookmarks.
+- Downloads.
+
+Examples:
+Open link in new tab, copy link, save image, search selected text, translate selection and inspect download.
+
+## 3.4 AI Assistant Center
+
+EXORA AI is a major product feature.
+
+The assistant must be available through:
+- Toolbar button.
+- Side panel.
+- Keyboard shortcut.
+- Context menu.
+- Selected text action.
+
+### AI capabilities
+
+**A. Page intelligence**
+- Summarize current webpage.
+- Explain complicated topics.
+- Extract important points.
+- Generate structured notes.
+- Answer questions about the page.
+- Explain selected text.
+
+**B. Multi-tab intelligence**
+- Summarize multiple selected tabs.
+- Compare information across pages.
+- Identify similarities and differences.
+- Create research summaries.
+- Generate source-linked findings.
+
+**C. Writing assistance**
+- Rewrite selected text.
+- Improve grammar.
+- Generate emails.
+- Draft content.
+- Translate text.
+- Change writing tone.
+
+**D. Research assistant**
+- Organize research.
+- Create research outlines.
+- Extract key facts.
+- Generate comparison tables.
+- Preserve source links.
+- Export research notes.
+
+**E. AI conversation**
+- Chat history.
+- New conversations.
+- Conversation titles.
+- Rename conversations.
+- Delete conversations.
+- Copy responses.
+- Regenerate responses.
+- Stop generation.
+- Optional voice input.
+
+### AI interface
+
+The AI panel should contain:
+- Conversation area.
+- Message input.
+- Send button.
+- Stop generation button.
+- Attachment controls where supported.
+- Current page context indicator.
+- Selected tab context indicator.
+- Clear context control.
+- AI model selector.
+- Conversation history.
+
+### AI privacy
+
+- Never silently send complete browsing history to AI.
+- Ask before sharing page content.
+- Allow page-only context.
+- Allow selected-text context.
+- Allow selected-tab context.
+- Provide a clear AI data policy.
+- Do not expose API keys in the desktop frontend.
+- Use a secure backend proxy for provider requests.
+
+AI must be a real integration, not predefined responses.
+
+## 3.5 Workspace System
+
+Users can create independent browsing environments.
+
+Default workspaces:
+- Personal.
+- Study.
+- Work.
+- Research.
+- Custom.
+
+Features:
+- Create workspace.
+- Rename workspace.
+- Change workspace icon.
+- Change workspace color.
+- Assign tabs.
+- Save workspace sessions.
+- Restore workspace.
+- Workspace-specific bookmarks.
+- Workspace-specific tab groups.
+- Workspace-specific startup pages.
+- Archive workspace.
+- Delete workspace with confirmation.
+
+Original feature: **Focus Environments**.
+
+A user can create an environment that opens a predefined collection of websites and tabs for a particular task.
+
+Example: Study environment opens learning websites, PDFs, research notes and saved resources.
+
+## 3.6 Bookmarks Manager
+
+Features:
+- Add bookmark.
+- Edit bookmark.
+- Delete bookmark.
+- Create folders.
+- Nested folders.
+- Drag-and-drop organization.
+- Search bookmarks.
+- Sort bookmarks.
+- Import HTML bookmarks.
+- Export HTML bookmarks.
+- Bookmark toolbar.
+- Favorite websites.
+- Duplicate detection.
+- Collection assignment.
+
+## 3.7 Browsing History
+
+Features:
+- Chronological history.
+- Search history.
+- Filter by date.
+- Filter by domain.
+- Remove individual records.
+- Delete selected records.
+- Clear all history.
+- Clear history by time range.
+- Reopen pages.
+- Group visits by website.
+
+Privacy settings must control what gets recorded.
+
+## 3.8 Download Manager
+
+A complete download management interface.
+
+Features:
+- Start download.
+- Pause.
+- Resume.
+- Cancel.
+- Retry failed download.
+- Open downloaded file.
+- Open containing folder.
+- Remove record.
+- Clear history.
+- Download queue.
+- File type categorization.
+- Download location.
+- Duplicate filename handling.
+- Progress percentage.
+- Speed monitoring.
+- Estimated remaining time.
+- Download notifications.
+
+Security:
+- Warn about dangerous file types.
+- Never automatically execute downloaded files.
+- Respect Windows security protections.
+- Allow the user to review suspicious downloads.
+
+## 3.9 Password Vault
+
+Features:
+- Save credentials.
+- Generate strong passwords.
+- Password strength indicator.
+- Edit credentials.
+- Delete credentials.
+- Search saved credentials.
+- Copy username.
+- Copy password.
+- Automatic form suggestions where safely supported.
+- Import/export with explicit confirmation.
+- Master password or Windows authentication protection.
+- Automatic vault locking.
+- Secure notes.
+
+Use Windows-protected encryption facilities where available. Never store plaintext passwords in SQLite.
+
+## 3.10 Extension Center
+
+Features:
+- Install compatible extensions.
+- Enable/disable extensions.
+- Remove extensions.
+- Extension details.
+- Version information.
+- Permission inspection.
+- Extension toolbar controls.
+- Extension error handling.
+- Update notifications.
+
+Compatibility with Chrome extensions must be tested individually. Do not promise complete compatibility with every extension.
+
+Never install an extension silently.
+
+## 3.11 Privacy and Security Center
+
+Create an easy-to-understand privacy dashboard.
+
+Sections:
+
+**Tracking protection**
+- Third-party tracker blocking.
+- Tracking protection levels.
+- Blocked tracker statistics.
+- Per-site exceptions.
+
+**Cookie management**
+- View cookies.
+- Remove cookies.
+- Clear cookies by website.
+- Third-party cookie controls.
+- Site storage management.
+
+**Permissions**
+- Camera.
+- Microphone.
+- Location.
+- Notifications.
+- Clipboard.
+- Screen sharing.
+- Popups.
+- Downloads.
+- USB and other supported device permissions.
+
+**Connection security**
+- HTTPS status.
+- Certificate information.
+- Insecure connection warnings.
+- Mixed-content warnings.
+
+**Browsing protection**
+- Dangerous URL warnings.
+- Phishing protection through an updateable reputation service.
+- Suspicious download warnings.
+- Malicious website blocking.
+
+All permission requests must be handled explicitly.
+
+## 3.12 Performance Center
+
+Display:
+- Browser RAM usage.
+- CPU usage.
+- Active tab count.
+- Sleeping tab count.
+- Network activity where available.
+- Extension resource usage where measurable.
+- Browser process overview.
+
+Actions:
+- Suspend eligible background tabs.
+- Reload a tab.
+- Close resource-heavy tabs.
+- Disable extensions.
+- Enable battery saver.
+- Open task manager.
+
+Do not display fabricated performance numbers.
+
+## 3.13 Collections and Research Manager
+
+Original feature: **EXORA Collections**.
+
+Users can create topic-based collections.
+
+Example:
+- University research.
+- Business ideas.
+- Programming resources.
+- Travel planning.
+
+Each collection supports:
+- Saved pages.
+- Notes.
+- Links.
+- Screenshots where permitted.
+- Tags.
+- Folders.
+- AI-generated summaries.
+- Export to PDF or Markdown.
+
+## 3.14 Reading and Notes Center
+
+Features:
+- Reader mode.
+- Adjustable typography.
+- Font size.
+- Reading width.
+- Background themes.
+- Reading list.
+- Reading progress.
+- Page annotations.
+- Highlighted text.
+- Personal notes.
+- Export notes.
+
+## 3.15 Settings Center
+
+Create a full settings application with a left navigation sidebar.
+
+Categories:
+
+1. General.
+2. Appearance.
+3. Themes.
+4. Toolbar.
+5. Tabs.
+6. Startup.
+7. Search engine.
+8. Privacy.
+9. Security.
+10. Passwords.
+11. Downloads.
+12. Extensions.
+13. AI assistant.
+14. Workspaces.
+15. Performance.
+16. Accessibility.
+17. Keyboard shortcuts.
+18. Language.
+19. Notifications.
+20. Data management.
+21. Import and export.
+22. Updates.
+23. Advanced settings.
+
+Every setting must persist after restarting EXORA.
+
+## 3.16 About and Update Center
+
+Display:
+- EXORA logo.
+- Application version.
+- Chromium version.
+- Electron version.
+- Release notes.
+- Check for updates.
+- Update download progress.
+- Restart to update.
+- Privacy policy.
+- Terms of use.
+- Support links.
+
+Updates must use signed application releases and a verified update source.
+
+---
+
+# PART 4 — ORIGINAL EXORA FEATURES
+
+These are product differentiators.
+
+## 4.1 EXORA Command Center
+
+A universal command interface opened through a keyboard shortcut.
+
+It can:
+- Search open tabs.
+- Open websites.
+- Switch workspaces.
+- Open settings.
+- Search bookmarks.
+- Search browsing history.
+- Launch downloads.
+- Start AI tasks.
+- Execute browser commands.
+
+## 4.2 Smart Tab Intelligence
+
+The browser identifies duplicate or related tabs and offers suggestions.
+
+Functions:
+- Duplicate tab detection.
+- Related tab grouping.
+- Tab title search.
+- Unused tab suggestions.
+- Session organization.
+
+These features should never close tabs automatically without permission.
+
+## 4.3 Focus Mode
+
+A distraction-reduction environment.
+
+Functions:
+- Hide unnecessary toolbar elements.
+- Temporarily silence optional notifications.
+- Keep selected tabs visible.
+- Enable a focus timer.
+- Show selected task.
+- Restore previous layout.
+
+## 4.4 Website Intelligence Cards
+
+An optional panel showing:
+- Website title.
+- Domain.
+- Connection security.
+- Bookmark status.
+- Last visit.
+- Related saved pages.
+- User notes.
+
+Never claim a website is safe simply because it uses HTTPS.
+
+## 4.5 Smart Session Recovery
+
+Recover the user's previous session after:
+- Browser crash.
+- Unexpected Windows shutdown.
+- Application restart.
+
+Provide:
+- Restore all tabs.
+- Restore selected tabs.
+- Restore individual workspaces.
+- Start a clean session.
+
+## 4.6 Universal Save
+
+A single action to save a page into:
+- Bookmarks.
+- Reading list.
+- Collection.
+- Research workspace.
+
+Allow the user to select the destination.
+
+## 4.7 Smart Search Hub
+
+Support multiple search engines:
+- Google.
+- Bing.
+- DuckDuckGo.
+- Brave Search.
+- Custom search provider.
+
+Allow users to select a default engine and use shortcuts for other engines.
+
+---
+
+# PART 5 — DESIGN SYSTEM AND BRAND IDENTITY
+
+## 5.1 Visual identity
+
+Brand name: EXORA
+
+Tagline: The Browser Beyond Browsing.
+
+The identity should communicate:
+- Intelligence.
+- Speed.
+- Trust.
+- Technology.
+- Simplicity.
+- Professional quality.
+
+## 5.2 Logo direction
+
+Create an original geometric EXORA symbol.
+
+Suggested concept:
+- Abstract letter X.
+- Interconnected navigation paths.
+- Clean geometric silhouette.
+- Recognizable at small sizes.
+- Distinct application icon.
+
+Create:
+- Main logo.
+- Compact icon.
+- Windows application icon.
+- Tray icon.
+- Splash-screen logo.
+- Installer branding.
+
+Do not use copied Chrome, Edge or other browser branding.
+
+## 5.3 Fully customizable theme engine
+
+Theme categories:
+- Light.
+- Dark.
+- System.
+- Custom.
+
+Customization controls:
+- Primary color.
+- Accent color.
+- Background.
+- Surface color.
+- Text color.
+- Border appearance.
+- Tab appearance.
+- Toolbar layout.
+- Sidebar position.
+- Density.
+- Corner radius.
+- Animation intensity.
+- Font family.
+- Font size.
+- Icon style.
+- New tab background.
+
+Provide professionally designed presets and a custom theme editor.
+
+Theme changes must apply consistently throughout the application.
+
+## 5.4 Animation system
+
+Use polished animations for:
+- Startup.
+- Tab creation and closing.
+- Workspace switching.
+- Sidebar opening.
+- Settings navigation.
+- Popups.
+- Download progress.
+- AI responses.
+- Notifications.
+- Search suggestions.
+- Loading indicators.
+
+Animations must remain smooth and respect Windows reduced-motion preferences.
+
+Avoid excessive animation that affects responsiveness.
+
+## 5.5 Interface quality standards
+
+- No emoji-based navigation icons.
+- Use professional vector icons.
+- No overlapping elements.
+- No inconsistent spacing.
+- No unreadable text.
+- No random component placement.
+- No unnecessary empty pages.
+- No fake loading screens.
+- No broken responsive layouts.
+- Every popup must have a clear purpose.
+
+---
+
+# PART 6 — TECHNICAL ARCHITECTURE
+
+## 6.1 Technology stack
+
+| Layer | Technology |
+|---|---|
+| Desktop shell | Electron |
+| Web engine | Electron Chromium |
+| Frontend | React |
+| Language | TypeScript |
+| Build system | Vite |
+| Styling | Tailwind CSS |
+| Component system | Custom React components |
+| Desktop integration | Electron APIs |
+| Browser views | WebContentsView |
+| Database | SQLite |
+| Data validation | Zod |
+| State management | Zustand |
+| AI backend | Secure Node.js service |
+| Testing | Vitest + Playwright + Electron tests |
+| Packaging | Electron Builder |
+
+Use maintained, mutually compatible package versions. Pin dependencies and maintain a tested upgrade process.
+
+## 6.2 Application architecture
+
+Separate the application into five major layers.
+
+**Layer 1 — User Interface**
+- Home.
+- Toolbar.
+- Tabs.
+- Sidebar.
+- AI panel.
+- Settings.
+- Dialogs.
+
+**Layer 2 — Browser Controller**
+- WebContentsView lifecycle.
+- Navigation.
+- Tab management.
+- Windows.
+- Sessions.
+- Downloads.
+- Permissions.
+
+**Layer 3 — Application Services**
+- Bookmark service.
+- History service.
+- Password service.
+- Workspace service.
+- Theme service.
+- Import/export.
+- Notifications.
+
+**Layer 4 — Storage**
+- SQLite.
+- Encrypted credential storage.
+- Configuration files.
+- Session recovery data.
+
+**Layer 5 — External Integrations**
+- AI service.
+- Search engines.
+- Reputation service.
+- Extension sources.
+- Update service.
+
+## 6.3 Browser rendering architecture
+
+Use Electron's `WebContentsView` to display real websites.
+
+The application window should contain:
+- React-based browser interface.
+- Main-process-managed browser views.
+- Coordinated view positioning.
+- Independent sessions where required.
+
+Do not use a normal iframe as the primary browser engine.
+
+Do not build the browser around Electron's deprecated/recommended-against `webview` approach.
+
+The main process must control:
+- View creation.
+- URL navigation.
+- Navigation permissions.
+- Popup creation.
+- Download events.
+- Permission decisions.
+- Browser lifecycle.
+- Session management.
+
+The renderer must not directly control privileged Electron APIs.
+
+## 6.4 Process structure
+
+**Main process**
+- App lifecycle.
+- Browser windows.
+- WebContentsView management.
+- Session configuration.
+- IPC authorization.
+- Downloads.
+- Updates.
+
+**UI renderer**
+- React components.
+- Browser chrome.
+- Settings.
+- User interactions.
+- State management.
+
+**Preload**
+- Restricted API bridge.
+- Typed, allowlisted IPC methods.
+- No unrestricted Node.js access.
+
+**AI backend**
+- Provider authentication.
+- Request validation.
+- Usage limits.
+- Context processing.
+- Response handling.
+
+---
+
+# PART 7 — DATABASE DESIGN
+
+Use SQLite with migrations and foreign keys.
+
+## 7.1 Main tables
+
+### app_settings
+- id
+- setting_key
+- setting_value
+- updated_at
+
+### bookmarks
+- id
+- title
+- url
+- folder_id
+- created_at
+- updated_at
+
+### bookmark_folders
+- id
+- name
+- parent_id
+- position
+
+### browsing_history
+- id
+- title
+- url
+- visit_time
+- workspace_id
+- transition_type
+
+### downloads
+- id
+- filename
+- source_url
+- destination_path
+- file_size
+- received_bytes
+- state
+- started_at
+- completed_at
+
+### workspaces
+- id
+- name
+- description
+- color
+- icon
+- created_at
+- updated_at
+
+### workspace_tabs
+- id
+- workspace_id
+- url
+- title
+- position
+- pinned
+- created_at
+
+### tab_groups
+- id
+- workspace_id
+- name
+- color
+- position
+
+### collections
+- id
+- name
+- description
+- created_at
+
+### collection_items
+- id
+- collection_id
+- item_type
+- title
+- url
+- content_reference
+- created_at
+
+### notes
+- id
+- title
+- content
+- source_url
+- collection_id
+- created_at
+- updated_at
+
+### password_entries
+- id
+- encrypted_payload
+- encryption_version
+- created_at
+- updated_at
+
+### ai_conversations
+- id
+- title
+- created_at
+- updated_at
+
+### ai_messages
+- id
+- conversation_id
+- role
+- content
+- created_at
+
+### extension_records
+- id
+- extension_id
+- name
+- version
+- enabled
+- permissions_summary
+
+### saved_sessions
+- id
+- workspace_id
+- session_data
+- created_at
+
+### site_permissions
+- id
+- origin
+- permission_type
+- decision
+- updated_at
+
+### custom_themes
+- id
+- name
+- theme_data
+- created_at
+- updated_at
+
+## 7.2 Database requirements
+
+- Use parameterized SQL.
+- Use transactions.
+- Add appropriate indexes.
+- Enforce foreign keys.
+- Run schema migrations.
+- Handle database corruption.
+- Use backups for important data.
+- Never save passwords in plaintext.
+- Do not store unnecessary browsing content.
+- Support data export and deletion.
+
+The browser must remain usable without creating a cloud account.
+
+---
+
+# PART 8 — SECURITY ARCHITECTURE
+
+Security is a core requirement, not an optional feature.
+
+## 8.1 Electron security
+
+Mandatory production configuration:
+
+- `nodeIntegration: false` for remote content.
+- `contextIsolation: true`.
+- `sandbox: true` wherever supported.
+- Keep `webSecurity` enabled.
+- Restrictive Content Security Policy.
+- Validate every IPC sender.
+- Allowlist IPC channels.
+- Restrict navigation.
+- Control new-window creation.
+- Reject untrusted protocols.
+- Keep Electron updated.
+- Keep Chromium updated through Electron releases.
+- Never expose unrestricted filesystem APIs.
+
+## 8.2 Website permissions
+
+Default policy: deny until explicitly approved, except where the browser has a documented safe policy.
+
+Permission workflow:
+
+1. Website requests permission.
+2. Browser identifies requesting origin.
+3. Permission dialog appears.
+4. User selects allow or block.
+5. Decision is stored according to user preference.
+6. User can revoke permission in Privacy Center.
+
+## 8.3 Password protection
+
+- Use OS-backed secure storage for encryption keys.
+- Encrypt vault payloads.
+- Require explicit unlocking.
+- Lock automatically after inactivity.
+- Avoid exposing passwords in logs.
+- Clear temporary clipboard data where practical.
+- Require confirmation before vault export.
+
+## 8.4 Network protection
+
+- HTTPS-first preference.
+- Certificate validation.
+- Clear mixed-content warnings.
+- Secure DNS options where supported.
+- Proxy configuration.
+- Safe browsing/reputation integration.
+- Block known dangerous URLs when a trusted reputation source is configured.
+
+## 8.5 Data protection
+
+Users must control:
+- History retention.
+- Cookie retention.
+- Cache deletion.
+- Website storage.
+- AI conversation storage.
+- Saved passwords.
+- Downloads history.
+- Workspace data.
+- Full browser data deletion.
+
+## 8.6 Security disclaimer
+
+Do not advertise Exora as unhackable or guarantee complete anonymity. Security features must be described according to what they actually implement and test.
+
+---
+
+# PART 9 — AI SYSTEM ARCHITECTURE
+
+## 9.1 AI components
+
+Create these modules:
+
+- AIProviderService.
+- AIContextService.
+- PageExtractionService.
+- TabContextService.
+- SummaryService.
+- ResearchService.
+- WritingService.
+- ConversationService.
+- AIPrivacyService.
+
+## 9.2 Context collection
+
+Allow the user to choose:
+
+- No page context.
+- Current page.
+- Selected text.
+- Selected tabs.
+- Manually supplied text.
+
+The browser must display what information will be sent.
+
+## 9.3 AI response format
+
+Where appropriate, provide:
+- Clear answer.
+- Key points.
+- Source URLs.
+- Page references.
+- Limitations.
+- Exportable notes.
+
+AI-generated claims must not be presented as verified facts without evidence.
+
+## 9.4 AI provider configuration
+
+- Provider selection.
+- API configuration.
+- Secure backend credentials.
+- Model selection.
+- Request timeout.
+- Usage limits.
+- Error recovery.
+- Retry controls.
+- Token usage where available.
+
+Do not hardcode secret keys in React, environment files shipped to users, or the application installer.
+
+---
+
+# PART 10 — IMPORT, EXPORT AND MIGRATION
+
+Support importing:
+- Bookmarks from HTML.
+- Passwords through supported browser CSV formats with strong warnings.
+- Browsing history where safely and technically supported.
+- Browser settings where compatible.
+
+Support exporting:
+- Bookmarks.
+- Notes.
+- Collections.
+- Selected history.
+- User settings.
+- Workspace configurations.
+
+For password exports:
+- Warn that exported files are plaintext.
+- Require confirmation.
+- Recommend immediate secure deletion after use.
+
+Do not read another browser's protected databases without user permission.
+
+---
+
+# PART 11 — KEYBOARD SHORTCUTS
+
+Provide a configurable shortcut manager.
+
+Default suggestions:
+
+| Action | Shortcut |
+|---|---|
+| New tab | Ctrl + T |
+| Close tab | Ctrl + W |
+| Reopen closed tab | Ctrl + Shift + T |
+| New window | Ctrl + N |
+| Private window | Ctrl + Shift + N |
+| Find on page | Ctrl + F |
+| Downloads | Ctrl + J |
+| History | Ctrl + H |
+| Bookmarks | Ctrl + Shift + O |
+| Settings | Alt + F, then Settings |
+| AI assistant | Ctrl + Shift + A |
+| Command Center | Ctrl + Shift + P |
+| Focus Mode | Configurable shortcut |
+| Switch tabs | Ctrl + Tab |
+| Full screen | F11 |
+| Developer tools | F12 |
+
+Avoid overriding important operating system shortcuts unnecessarily.
+
+---
+
+# PART 12 — WINDOWS DESKTOP INTEGRATION
+
+EXORA must support:
+
+- Windows installer.
+- Application shortcuts.
+- Start menu integration.
+- Taskbar integration.
+- System tray.
+- Minimize and restore.
+- Multiple windows.
+- File downloads.
+- Default browser registration guidance.
+- URL protocol handling.
+- PDF opening.
+- File association options.
+- Notifications.
+- Startup preference.
+- Application uninstall.
+
+Optional advanced integration:
+- Windows Hello authentication for vault unlocking.
+- Windows dark/light appearance detection.
+- Windows startup launch.
+- System notification integration.
+
+These integrations require real Windows implementation and testing.
+
+---
+
+# PART 13 — ERROR HANDLING AND RECOVERY
+
+Create a consistent error system.
+
+Handle:
+- Internet unavailable.
+- DNS failure.
+- Website unavailable.
+- Certificate errors.
+- Navigation failure.
+- Download interruption.
+- AI service failure.
+- Database failure.
+- Extension crash.
+- Renderer crash.
+- Browser crash.
+- Update failure.
+- Disk space shortage.
+
+Every error screen should provide a useful explanation and an appropriate recovery action.
+
+Do not show generic success messages when an operation fails.
+
+---
+
+# PART 14 — PROJECT FOLDER STRUCTURE
+
+Use a modular structure similar to:
+
+```text
+exora/
+├── package.json
+├── electron-builder.yml
+├── tsconfig.json
+├── vite.config.ts
+├── src/
+│   ├── main/
+│   │   ├── main.ts
+│   │   ├── windows/
+│   │   ├── browser/
+│   │   ├── sessions/
+│   │   ├── downloads/
+│   │   ├── permissions/
+│   │   ├── security/
+│   │   ├── ipc/
+│   │   ├── database/
+│   │   └── updates/
+│   ├── preload/
+│   │   └── index.ts
+│   ├── renderer/
+│   │   ├── App.tsx
+│   │   ├── components/
+│   │   ├── pages/
+│   │   ├── browser/
+│   │   ├── tabs/
+│   │   ├── ai/
+│   │   ├── workspaces/
+│   │   ├── settings/
+│   │   ├── themes/
+│   │   ├── hooks/
+│   │   ├── stores/
+│   │   └── styles/
+│   ├── shared/
+│   │   ├── types/
+│   │   ├── constants/
+│   │   └── validators/
+│   └── services/
+│       ├── ai/
+│       ├── bookmarks/
+│       ├── history/
+│       ├── passwords/
+│       ├── collections/
+│       └── export/
+├── assets/
+│   ├── icons/
+│   ├── logos/
+│   └── sounds/
+├── tests/
+│   ├── unit/
+│   ├── integration/
+│   ├── browser/
+│   └── security/
+└── docs/
+    ├── architecture.md
+    ├── security.md
+    └── setup.md
+```
+
+This is a recommended architecture, not a requirement to generate every file as an empty placeholder.
+
+---
+
+# PART 15 — GOOGLE AI STUDIO BUILD MODE IMPLEMENTATION PLAN
+
+## Important development approach
+
+Google AI Studio Build Mode should be used to generate and develop the application interface and supporting code. The final Windows browser requires an Electron desktop project and must be run, tested and packaged in a proper local development environment.
+
+Do not assume that a generated browser preview is a working Windows browser.
+
+The project must be delivered in complete, organized modules.
+
+## PHASE 1 — Project foundation
+
+Build:
+- Electron application shell.
+- React + TypeScript.
+- Vite integration.
+- Main process.
+- Preload bridge.
+- IPC architecture.
+- Application lifecycle.
+- Main window.
+- Windows development scripts.
+
+Acceptance criteria:
+- EXORA launches as a desktop window.
+- React UI loads correctly.
+- Electron APIs remain isolated.
+- No remote website is given Node.js privileges.
+
+## PHASE 2 — Branding and design system
+
+Build:
+- EXORA logo.
+- App icon.
+- Splash screen.
+- Welcome wizard.
+- Design tokens.
+- Theme engine.
+- Icon system.
+- Typography.
+- Animation components.
+- Notification system.
+- Popup system.
+
+Acceptance criteria:
+- Themes work.
+- Settings persist.
+- Layout does not break.
+- Animations are controllable.
+
+## PHASE 3 — Real browser engine
+
+Build:
+- WebContentsView manager.
+- Navigation.
+- Address bar.
+- Search engine integration.
+- Back/forward/reload.
+- New tabs.
+- Close tabs.
+- Tab switching.
+- New windows.
+- Popup control.
+- Navigation history.
+
+Acceptance criteria:
+- Real websites load.
+- HTTPS websites work.
+- Multiple tabs work independently.
+- Browser navigation works.
+- Website content is isolated from privileged application code.
+
+## PHASE 4 — Tab and workspace system
+
+Build:
+- Tab groups.
+- Pinned tabs.
+- Vertical tabs.
+- Workspace creation.
+- Workspace switching.
+- Session saving.
+- Session recovery.
+
+Acceptance criteria:
+- Tabs remain in their intended workspace.
+- Closing and reopening EXORA restores sessions according to settings.
+- No tabs disappear unexpectedly.
+
+## PHASE 5 — Storage and database
+
+Build:
+- SQLite initialization.
+- Database migrations.
+- Settings persistence.
+- Bookmarks.
+- History.
+- Workspaces.
+- Notes.
+- Collections.
+- Session data.
+
+Acceptance criteria:
+- Data survives application restarts.
+- Transactions work.
+- Database errors are handled.
+- Export and deletion work.
+
+## PHASE 6 — Downloads and extensions
+
+Build:
+- Download manager.
+- Progress monitoring.
+- Pause/resume where supported.
+- Failed download recovery.
+- Extension management.
+- Permission review.
+
+Acceptance criteria:
+- Files download to the selected folder.
+- Download records update accurately.
+- Extensions cannot silently gain permissions.
+
+## PHASE 7 — Privacy and security
+
+Build:
+- Permission manager.
+- Cookie management.
+- Site storage controls.
+- HTTPS indicators.
+- Tracking protection.
+- Dangerous-site warnings.
+- Secure password vault.
+- Privacy dashboard.
+
+Acceptance criteria:
+- Permission requests are not silently approved.
+- Secrets are encrypted.
+- Remote content has no privileged Node.js access.
+- Security tests pass.
+
+## PHASE 8 — EXORA AI
+
+Build:
+- Secure AI backend.
+- Provider integration.
+- AI sidebar.
+- Page summarization.
+- Selected-text explanation.
+- Multi-tab comparison.
+- Research assistant.
+- Conversation history.
+- Context consent controls.
+
+Acceptance criteria:
+- Actual provider responses work.
+- Invalid credentials produce a clear error.
+- No API key appears in the frontend bundle.
+- Context is only transmitted after the relevant user action.
+
+## PHASE 9 — Productivity system
+
+Build:
+- Command Center.
+- Focus Mode.
+- Collections.
+- Notes.
+- Reader Mode.
+- Research tools.
+- Universal Save.
+- Smart Tab Intelligence.
+
+Acceptance criteria:
+- All actions perform their actual advertised functions.
+- Saved information can be reopened and exported.
+
+## PHASE 10 — Windows integration
+
+Build:
+- Windows packaging.
+- Installer.
+- Application shortcuts.
+- System tray.
+- Notifications.
+- URL handling.
+- Update system.
+- Uninstaller.
+
+Acceptance criteria:
+- Clean Windows installation works.
+- Application launches after installation.
+- Updates preserve user data.
+- Uninstallation does not leave unintended sensitive data behind.
+
+## PHASE 11 — Testing and optimization
+
+Perform:
+- Unit testing.
+- Integration testing.
+- Browser navigation testing.
+- Download testing.
+- Database testing.
+- Permission testing.
+- Security testing.
+- AI integration testing.
+- Multi-tab stress testing.
+- Memory testing.
+- Windows installation testing.
+
+## PHASE 12 — Final release
+
+Deliver:
+- EXORA Setup.exe.
+- Portable Windows build.
+- Application icons.
+- Version information.
+- Release notes.
+- Privacy policy.
+- Terms of use.
+- User guide.
+- Developer documentation.
+
+---
+
+# PART 16 — GOOGLE AI STUDIO MASTER IMPLEMENTATION PROMPT
+
+Use this as the primary project instruction in Google AI Studio Build Mode.
+
+---
+
+**MASTER PROMPT: BUILD EXORA WINDOWS DESKTOP BROWSER**
+
+You are a senior desktop application architect, Chromium browser engineer, Electron security engineer, React developer, UI/UX designer and software testing specialist.
+
+Your assignment is to build EXORA, a fully functional premium Windows desktop browser.
+
+EXORA is a Chromium-based browser with a highly customizable design system and an advanced integrated AI assistant.
+
+### NON-NEGOTIABLE REQUIREMENTS
+
+1. Build an actual Windows desktop application using Electron, React and TypeScript.
+2. Use Chromium through Electron for real website rendering.
+3. Use WebContentsView for browser content management.
+4. Do not create a fake browser interface or a website pretending to be a browser.
+5. Implement real navigation, tabs, windows, bookmarks, history and downloads.
+6. Implement persistent SQLite storage.
+7. Implement a complete workspace management system.
+8. Implement a real AI integration using a secure backend.
+9. Implement a functional privacy and security center.
+10. Implement real extension management with documented compatibility limitations.
+11. Implement complete settings and theme customization.
+12. Implement proper Windows packaging.
+13. Implement error handling and crash recovery.
+14. Write modular, maintainable TypeScript.
+15. Do not leave buttons, pages or settings as decorative placeholders.
+16. Do not use hardcoded fake performance statistics.
+17. Do not expose API keys or privileged Electron methods to websites.
+18. Do not weaken browser security to make a feature easier to implement.
+
+### DESIGN REQUIREMENTS
+
+Create an original, world-class browser interface.
+
+The interface must be:
+- Premium.
+- Clean.
+- Modern.
+- Professional.
+- Fully customizable.
+- Responsive to desktop window sizes.
+- Consistent across all application pages.
+
+Include:
+- Original EXORA branding.
+- Beautiful browser toolbar.
+- Modern tab system.
+- Custom sidebar.
+- Sophisticated homepage.
+- Premium popup menus.
+- Smooth transitions.
+- Custom icon system.
+- Customizable light and dark themes.
+
+Do not copy Chrome, Edge, Opera or other browsers' branding or exact interface.
+
+### IMPLEMENTATION RULES
+
+Develop the project in independent, working modules.
+
+For each module:
+
+1. Create all required files.
+2. Implement real functionality.
+3. Connect it to the correct services.
+4. Add database persistence when required.
+5. Handle errors.
+6. Test the feature.
+7. Check security.
+8. Verify integration with existing modules.
+
+Do not replace completed functionality with simplified mockups when adding new features.
+
+Do not overwrite working files without preserving existing functionality.
+
+Maintain a project architecture document and implementation checklist.
+
+If a feature requires an external service, explain the required configuration and implement the actual integration. Never simulate success.
+
+### BUILD ORDER
+
+Follow the 12 implementation phases defined in the EXORA product documentation.
+
+Start with the desktop foundation, then design system, real Chromium browser, tabs, workspaces, database, downloads, security, AI, productivity, Windows integration and testing.
+
+### FINAL OBJECTIVE
+
+Deliver a complete EXORA Windows desktop browser that can be installed, launched and used for genuine everyday web browsing.
+
+The final application must be a real product, not a demonstration or prototype.
+
+---
+
+# PART 17 — QUALITY ASSURANCE AND RELEASE CHECKLIST
+
+A release is not complete until these conditions pass.
+
+### Core browser
+- [ ] Real websites load.
+- [ ] Address bar works.
+- [ ] Search works.
+- [ ] Back and forward work.
+- [ ] Reload works.
+- [ ] Multiple tabs work.
+- [ ] Multiple windows work.
+- [ ] Popups are controlled.
+
+### Productivity
+- [ ] Bookmarks persist.
+- [ ] History persists.
+- [ ] Downloads work.
+- [ ] Workspaces persist.
+- [ ] Collections work.
+- [ ] Notes work.
+- [ ] Sessions recover.
+
+### AI
+- [ ] AI provider connects.
+- [ ] Summaries use actual page content.
+- [ ] Multi-tab context works.
+- [ ] AI conversations persist.
+- [ ] User consent controls work.
+- [ ] Provider errors are handled.
+
+### Security
+- [ ] Remote content is sandboxed.
+- [ ] IPC sender validation works.
+- [ ] Permissions are controlled.
+- [ ] Passwords are encrypted.
+- [ ] Secrets are not logged.
+- [ ] Update packages are verified.
+- [ ] Dangerous URLs are handled appropriately.
+
+### Desktop
+- [ ] Installer works.
+- [ ] Uninstaller works.
+- [ ] App icon appears.
+- [ ] Application starts correctly.
+- [ ] Windows notifications work.
+- [ ] Updates work.
+- [ ] User data is preserved appropriately.
+
+### Final quality
+- [ ] No broken buttons.
+- [ ] No fake statistics.
+- [ ] No nonfunctional settings.
+- [ ] No blank pages.
+- [ ] No overlapping UI.
+- [ ] No critical crashes.
+- [ ] No unresolved critical security vulnerabilities.
+
+---
+
+# PART 18 — DEVELOPMENT AND RELEASE STRATEGY
+
+Develop EXORA in three release levels.
+
+**EXORA 1.0 — Core Browser**
+
+- Chromium browsing.
+- Tabs and windows.
+- Bookmarks and history.
+- Downloads.
+- Workspaces.
+- Themes.
+- Privacy controls.
+- Basic AI assistant.
+- Windows installer.
+
+**EXORA 1.5 — Advanced Productivity**
+
+- Advanced AI research.
+- Collections.
+- Reader Mode.
+- Focus Mode.
+- Command Center.
+- Extension improvements.
+- Performance Center.
+- Advanced session management.
+
+**EXORA 2.0 — Intelligent Browser**
+
+- Advanced multi-tab intelligence.
+- Improved research automation.
+- Website intelligence.
+- Advanced customization.
+- More productivity integrations.
+- Improved privacy and security capabilities.
+
+Do not postpone basic browser functionality in favor of advanced AI effects. First establish a reliable browser engine, then expand.
+
+---
+
+# FINAL PRODUCT DEFINITION
+
+EXORA is a Windows-only, Chromium-powered, AI-enhanced desktop browser with a premium customizable interface, real browsing functionality, advanced productivity systems, privacy protection, secure local storage and professional Windows distribution.
+
+**The most important development rule: Every feature must work in the installed application, not just in the Google AI Studio preview.**
+
+**Product slogan: EXORA — The Browser Beyond Browsing.**

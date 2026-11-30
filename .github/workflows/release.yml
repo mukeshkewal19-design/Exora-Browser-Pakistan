@@ -1,0 +1,84 @@
+name: EXORA Release Build (Windows x64 & Android APK)
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  build-windows-desktop:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies and desktop packager
+        run: |
+          npm ci
+          npm install --no-save electron@35.1.5 electron-builder@25.1.8
+
+      - name: Verify TypeScript, web build, and desktop bundle
+        run: |
+          npm run lint
+          npm run build
+          npm run electron:compile
+          npm run release:check
+
+      - name: Build Windows x64 NSIS & Portable installers
+        run: npx electron-builder --win --x64
+
+      - name: Upload Windows installers
+        uses: actions/upload-artifact@v4
+        with:
+          name: exora-windows-x64
+          path: |
+            release/*.exe
+            release/*.blockmap
+            release/SHA256SUMS.txt
+
+  build-android-mobile:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Setup Android SDK & Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Decode Android release keystore (optional)
+        if: ${{ secrets.EXORA_ANDROID_KEYSTORE_BASE64 != '' }}
+        shell: bash
+        run: |
+          echo "${{ secrets.EXORA_ANDROID_KEYSTORE_BASE64 }}" | base64 --decode > android/release-keystore.jks
+
+      - name: Build Android Release APK & AAB
+        working-directory: android
+        env:
+          EXORA_KEYSTORE_PATH: ${{ secrets.EXORA_ANDROID_KEYSTORE_BASE64 != '' && 'release-keystore.jks' || '' }}
+          EXORA_KEYSTORE_PASS: ${{ secrets.EXORA_KEYSTORE_PASS }}
+          EXORA_KEY_ALIAS: ${{ secrets.EXORA_KEY_ALIAS }}
+          EXORA_KEY_PASS: ${{ secrets.EXORA_KEY_PASS }}
+        run: gradle assembleRelease bundleRelease
+
+      - name: Upload Android Release Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: exora-android-mobile
+          path: |
+            android/app/build/outputs/apk/release/*.apk
+            android/app/build/outputs/bundle/release/*.aab

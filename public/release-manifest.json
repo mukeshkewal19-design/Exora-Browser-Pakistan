@@ -1,0 +1,39 @@
+{
+  "product": "EXORA Browser",
+  "tagline": "The Browser Beyond Browsing.",
+  "version": "1.0.0",
+  "versionCode": 1,
+  "channel": "stable",
+  "publisher": "Avora Group",
+  "founderAndCeo": "Mukesh Heerani",
+  "country": "Pakistan",
+  "packageId": "com.avoragroup.exora",
+  "releaseDate": "2026-11-29",
+  "platforms": {
+    "windows": {
+      "target": "Windows 10 / Windows 11 (x64)",
+      "runtime": "Electron + Chromium WebContentsView + SQLite",
+      "artifacts": [
+        "EXORA-AvoraGroup-Setup-1.0.0-x64.exe",
+        "EXORA-AvoraGroup-Portable-1.0.0-x64.exe"
+      ],
+      "distributionChannel": "Uptodown Desktop / Official Avora Group Release"
+    },
+    "android": {
+      "target": "Android 8.0+ (API 26–35)",
+      "runtime": "Kotlin + Jetpack Compose + Android Chromium WebView + Room + AndroidKeyStore",
+      "artifacts": [
+        "exora-android-v1.0.0-release.apk",
+        "exora-android-v1.0.0-release.aab"
+      ],
+      "distributionChannel": "Uptodown Android / Official Avora Group Release"
+    }
+  },
+  "highlights": [
+    "Six integrated EXORA experiences: ORBIT, INTEL, NEBULA, SHIELD, MEMORY, and BRIDGE.",
+    "Real local SQLite & Room persistence for workspaces, bookmarks, history, notes, and collections.",
+    "AES-256-GCM Password Vault and encrypted cross-device EXORA Bridge sync.",
+    "Consent-driven EXORA AI with automatic transient fallback, webpage extraction, and PDF intelligence.",
+    "Hardened Windows WebContentsView sandboxing and Android SSL/SafeBrowsing/DownloadManager compliance."
+  ]
+}

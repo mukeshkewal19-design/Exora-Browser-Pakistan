@@ -1,0 +1,2 @@
+-keep class com.avoragroup.exora.data.** { *; }
+-keep class com.avoragroup.exora.sync.** { *; }

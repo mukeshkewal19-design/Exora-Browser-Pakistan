@@ -1,0 +1,48 @@
+appId: com.avoragroup.exora
+productName: EXORA
+copyright: Copyright © 2026 Avora Group, Pakistan. Founded by Mukesh Heerani.
+asar: true
+directories:
+  output: release
+  buildResources: build
+files:
+  - dist/**/*
+  - dist-electron/**/*
+  - public/release-manifest.json
+  - build/icon.png
+  - package.json
+win:
+  icon: build/icon.ico
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: portable
+      arch:
+        - x64
+  artifactName: EXORA-AvoraGroup-Setup-${version}-${arch}.${ext}
+  publisherName: Avora Group
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: EXORA Browser
+  uninstallDisplayName: EXORA Browser by Avora Group
+  installerIcon: build/icon.ico
+  uninstallerIcon: build/icon.ico
+fileAssociations:
+  - ext: html
+    name: HTML Document
+    role: Viewer
+  - ext: htm
+    name: HTML Document
+    role: Viewer
+  - ext: pdf
+    name: PDF Document
+    role: Viewer
+protocols:
+  - name: HTTP Protocol
+    schemes:
+      - http
+      - https
